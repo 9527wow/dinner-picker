@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>晚餐吃什么？选择器</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fbfaf6;
+      --ink: #19302c;
+      --muted: #6f7d77;
+      --line: #dfe7df;
+      --mint: #d7efe4;
+      --mint-strong: #73b99d;
+      --coral: #f28f73;
+      --lemon: #f8d96b;
+      --blue: #9fcde0;
+      --white: #fffefb;
+      --shadow: 0 24px 70px rgba(29, 64, 56, .14);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Noto Sans SC", system-ui, sans-serif;
+      background:
+        linear-gradient(90deg, rgba(115, 185, 157, .08) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(115, 185, 157, .08) 1px, transparent 1px),
+        var(--paper);
+      background-size: 28px 28px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+      border-radius: 50%;
+      background: var(--lemon);
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Noto Sans SC", sans-serif;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .ghost,
+    .primary {
+      min-height: 44px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      padding: 0 15px;
+      color: var(--ink);
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .ghost {
+      background: rgba(255, 254, 251, .72);
+      border-color: var(--line);
+    }
+
+    .primary {
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 0 12px 30px rgba(25, 48, 44, .18);
+    }
+
+    .ghost:hover,
+    .primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .intro {
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 254, 251, .82);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid color-mix(in srgb, var(--mint-strong) 42%, transparent);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--mint) 72%, white);
+      color: #315f51;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 28px 0 16px;
+      max-width: 9ch;
+      font-family: "Bricolage Grotesque", "Noto Sans SC", sans-serif;
+      font-size: clamp(52px, 8vw, 96px);
+      line-height: .92;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .intro-text {
+      margin: 0;
+      max-width: 34em;
+      color: #4e625c;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      min-height: 86px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffdf8;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Bricolage Grotesque", "Noto Sans SC", sans-serif;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .filters {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .filter-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .filter-title {
+      display: flex;
+      justify-content: space-between;
+      color: #40544e;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 13px;
+      background: rgba(255, 255, 255, .76);
+      color: #435a54;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+    }
+
+    .search {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 13px;
+      background: var(--white);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--mint-strong);
+      box-shadow: 0 0 0 4px rgba(115, 185, 157, .18);
+    }
+
+    .result-panel {
+      position: relative;
+      min-height: 590px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+      background: #eaf3ed;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .result-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background:
+        linear-gradient(135deg, rgba(215, 239, 228, .92), rgba(159, 205, 224, .72)),
+        #dfeee6;
+      color: rgba(25, 48, 44, .62);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .result-image {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .2s ease;
+    }
+
+    .result-panel.picking .result-image {
+      transform: scale(1.06);
+      opacity: .82;
+    }
+
+    .result-panel.image-failed .result-image {
+      opacity: 0;
+    }
+
+    .result-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 24, 20, .06), rgba(6, 24, 20, .7));
+      z-index: 1;
+    }
+
+    .result-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+      color: var(--white);
+    }
+
+    .result-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .18);
+      backdrop-filter: blur(10px);
+      color: rgba(255, 255, 255, .92);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .result-title {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Noto Sans SC", sans-serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: .98;
+      letter-spacing: 0;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, .26);
+    }
+
+    .result-reason {
+      max-width: 560px;
+      margin: 14px 0 0;
+      color: rgba(255, 255, 255, .9);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .decision-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .decision-row button {
+      min-height: 46px;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 0 15px;
+      background: rgba(255, 255, 255, .94);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .decision-row .eat {
+      background: var(--lemon);
+    }
+
+    .decision-row .skip {
+      background: rgba(255, 255, 255, .24);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .38);
+    }
+
+    .source {
+      margin-top: 18px;
+      color: rgba(255, 255, 255, .62);
+      font-size: 12px;
+    }
+
+    .catalog {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: end;
+      margin: 0 0 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", "Noto Sans SC", sans-serif;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .meal-card {
+      min-height: 182px;
+      display: grid;
+      grid-template-rows: 96px 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      text-align: left;
+      color: var(--ink);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .meal-card:hover,
+    .meal-card.active {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--mint-strong) 60%, var(--line));
+      box-shadow: 0 14px 28px rgba(25, 48, 44, .1);
+    }
+
+    .meal-card img {
+      width: 100%;
+      height: 96px;
+      object-fit: cover;
+      background: var(--mint);
+    }
+
+    .meal-card-body {
+      padding: 12px;
+    }
+
+    .meal-name {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .fav {
+      color: #ca744f;
+      font-size: 13px;
+      flex: none;
+    }
+
+    .meal-card small {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .side-panel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 254, 251, .84);
+      padding: 16px;
+    }
+
+    .mini-panel h3 {
+      margin: 0 0 12px;
+      font-family: "Bricolage Grotesque", "Noto Sans SC", sans-serif;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 36px;
+      padding: 8px 10px;
+      border-radius: var(--radius);
+      background: #fffdf8;
+      color: #465c55;
+      font-size: 14px;
+    }
+
+    .list button {
+      min-width: 36px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      color: var(--muted);
+    }
+
+    .empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      z-index: 10;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, .18);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .catalog {
+        grid-template-columns: 1fr;
+      }
+
+      .intro,
+      .result-panel,
+      .result-content {
+        min-height: auto;
+      }
+
+      .result-content {
+        min-height: 560px;
+      }
+
+      .meal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 14px;
+      }
+
+      .topbar,
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-actions {
+        width: 100%;
+      }
+
+      .top-actions button {
+        flex: 1;
+      }
+
+      .intro,
+      .result-content {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 50px;
+      }
+
+      .quick-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .result-content {
+        min-height: 520px;
+      }
+
+      .decision-row button {
+        flex: 1 1 calc(50% - 8px);
+      }
+
+      .meal-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">D</div>
+        <div>
+          <p class="brand-title">Dinner Decider</p>
+          <p class="brand-sub">给今晚一个干脆的答案</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="ghost" id="resetBtn" type="button">清空记录</button>
+        <button class="primary" id="pickTopBtn" type="button">开始选择</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-label="晚餐选择器">
+      <div class="intro">
+        <div>
+          <span class="eyebrow">不少于 10 种餐食 · 可筛选 · 可收藏</span>
+          <h1>晚餐吃什么？</h1>
+          <p class="intro-text">先按口味、时间、预算筛一遍，再让选择器替你拍板。它会避开刚跳过的选项，也会记住你最近吃过什么。</p>
+
+          <div class="quick-stats" aria-label="选择器概况">
+            <div class="stat">
+              <strong id="countStat">12</strong>
+              <span>当前候选</span>
+            </div>
+            <div class="stat">
+              <strong id="favStat">0</strong>
+              <span>已收藏</span>
+            </div>
+            <div class="stat">
+              <strong id="historyStat">0</strong>
+              <span>最近选择</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="filter-group">
+            <div class="filter-title">
+              <span>口味方向</span>
+              <span id="tasteLabel">全部</span>
+            </div>
+            <div class="chips" data-filter="taste"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">
+              <span>用餐条件</span>
+              <span id="conditionLabel">不限</span>
+            </div>
+            <div class="chips" data-filter="condition"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-title">
+              <span>搜索餐食</span>
+            </div>
+            <input class="search" id="searchInput" type="search" placeholder="输入：寿司、清爽、20 分钟、朋友聚餐">
+          </div>
+        </div>
+      </div>
+
+      <article class="result-panel" id="resultPanel">
+        <div class="result-fallback">图片加载中，选择已经准备好</div>
+        <img class="result-image" id="resultImage" alt="">
+        <div class="result-content">
+          <div class="result-meta" id="resultMeta"></div>
+          <h2 class="result-title" id="resultTitle"></h2>
+          <p class="result-reason" id="resultReason"></p>
+          <div class="decision-row">
+            <button class="eat" id="acceptBtn" type="button">就吃这个</button>
+            <button id="againBtn" type="button">再摇一次</button>
+            <button id="favBtn" type="button">加入收藏</button>
+            <button class="skip" id="skipBtn" type="button">今晚跳过</button>
+          </div>
+          <div class="source" id="sourceText"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="catalog" aria-label="餐食列表和记录">
+      <div>
+        <div class="section-head">
+          <h2>候选餐食</h2>
+          <p id="gridHint">点任意餐食可直接选中</p>
+        </div>
+        <div class="meal-grid" id="mealGrid"></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="mini-panel">
+          <h3>收藏</h3>
+          <ul class="list" id="favoriteList"></ul>
+          <p class="empty" id="favoriteEmpty">还没有收藏。遇到想常吃的，点“加入收藏”。</p>
+        </div>
+        <div class="mini-panel">
+          <h3>最近选择</h3>
+          <ul class="list" id="historyList"></ul>
+          <p class="empty" id="historyEmpty">选择后这里会记录最近 6 次。</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const meals = [
+      {
+        id: "pizza",
+        name: "玛格丽特披萨",
+        taste: "浓郁",
+        condition: ["朋友聚餐", "省心外卖"],
+        time: "30 分钟",
+        price: "中等",
+        note: "芝士、番茄和罗勒直接给出满足感，适合不想再分析人生的时候。",
+        image: "assets/pizza.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "pasta",
+        name: "番茄肉酱意面",
+        taste: "浓郁",
+        condition: ["20 分钟", "一人食"],
+        time: "20 分钟",
+        price: "中等",
+        note: "酸甜番茄底和肉香很稳，家里有锅就能快速收场。",
+        image: "assets/pasta.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "sushi",
+        name: "寿司拼盘",
+        taste: "清爽",
+        condition: ["轻负担", "朋友聚餐"],
+        time: "15 分钟",
+        price: "偏高",
+        note: "干净、轻盈、不太油，适合想吃得漂亮一点的晚上。",
+        image: "assets/sushi.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "ramen",
+        name: "豚骨拉面",
+        taste: "热乎",
+        condition: ["下班回血", "一人食"],
+        time: "25 分钟",
+        price: "中等",
+        note: "热汤、溏心蛋、面条，最适合把一天的疲惫往汤里一放。",
+        image: "assets/ramen.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "burger",
+        name: "牛肉汉堡",
+        taste: "浓郁",
+        condition: ["省心外卖", "下班回血"],
+        time: "15 分钟",
+        price: "中等",
+        note: "直接、扎实、快乐，适合想把晚饭变成奖励的时刻。",
+        image: "assets/burger.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "salad",
+        name: "鸡肉牛油果沙拉",
+        taste: "清爽",
+        condition: ["轻负担", "20 分钟"],
+        time: "18 分钟",
+        price: "中等",
+        note: "有蛋白质、有蔬菜，也不会让晚上太沉。",
+        image: "assets/salad.jpg",
+        source: "Pexels 免费图库"
+      },
+      {
+        id: "taco",
+        name: "牛肉塔可",
+        taste: "香辣",
+        condition: ["朋友聚餐", "20 分钟"],
+        time: "20 分钟",
+        price: "中等",
+        note: "有酸、有辣、有脆感，适合想让餐桌活泼一点。",
+        image: "assets/taco.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "curry",
+        name: "咖喱鸡饭",
+        taste: "热乎",
+        condition: ["下班回血", "省钱"],
+        time: "30 分钟",
+        price: "友好",
+        note: "米饭和咖喱是晚餐里的确定性，尤其适合需要饱足感的晚上。",
+        image: "assets/curry.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "hotpot",
+        name: "番茄小火锅",
+        taste: "热乎",
+        condition: ["朋友聚餐", "下班回血"],
+        time: "35 分钟",
+        price: "中等",
+        note: "能涮菜、能涮肉，边吃边聊，晚餐时间会自然变慢。",
+        image: "assets/hotpot.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "bbq",
+        name: "韩式烤肉饭",
+        taste: "浓郁",
+        condition: ["下班回血", "朋友聚餐"],
+        time: "28 分钟",
+        price: "偏高",
+        note: "焦香、米饭、泡菜的组合很有攻击力，适合想吃重一点。",
+        image: "assets/bbq.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "dumpling",
+        name: "煎饺配酸汤",
+        taste: "热乎",
+        condition: ["省钱", "一人食"],
+        time: "18 分钟",
+        price: "友好",
+        note: "冰箱里有速冻饺子就能启动，煎到底部脆起来，幸福很具体。",
+        image: "assets/dumpling.jpg",
+        source: "Unsplash 食物摄影"
+      },
+      {
+        id: "poke",
+        name: "三文鱼波奇饭",
+        taste: "清爽",
+        condition: ["轻负担", "一人食"],
+        time: "15 分钟",
+        price: "偏高",
+        note: "谷物、鱼肉和蔬果放在一碗里，清爽但不敷衍。",
+        image: "assets/poke.jpg",
+        source: "Unsplash 食物摄影"
+      }
+    ];
+
+    const state = {
+      taste: "全部",
+      condition: "不限",
+      query: "",
+      currentId: "ramen",
+      favorites: JSON.parse(localStorage.getItem("dinner:favorites") || "[]"),
+      history: JSON.parse(localStorage.getItem("dinner:history") || "[]"),
+      skipped: []
+    };
+
+    const tasteOptions = ["全部", "清爽", "热乎", "浓郁", "香辣"];
+    const conditionOptions = ["不限", "20 分钟", "轻负担", "省钱", "一人食", "朋友聚餐", "省心外卖", "下班回血"];
+
+    const $ = (selector) => document.querySelector(selector);
+    const els = {
+      tasteChips: document.querySelector('[data-filter="taste"]'),
+      conditionChips: document.querySelector('[data-filter="condition"]'),
+      tasteLabel: $("#tasteLabel"),
+      conditionLabel: $("#conditionLabel"),
+      searchInput: $("#searchInput"),
+      countStat: $("#countStat"),
+      favStat: $("#favStat"),
+      historyStat: $("#historyStat"),
+      resultPanel: $("#resultPanel"),
+      resultImage: $("#resultImage"),
+      resultMeta: $("#resultMeta"),
+      resultTitle: $("#resultTitle"),
+      resultReason: $("#resultReason"),
+      sourceText: $("#sourceText"),
+      mealGrid: $("#mealGrid"),
+      favoriteList: $("#favoriteList"),
+      historyList: $("#historyList"),
+      favoriteEmpty: $("#favoriteEmpty"),
+      historyEmpty: $("#historyEmpty"),
+      toast: $("#toast")
+    };
+
+    function save() {
+      localStorage.setItem("dinner:favorites", JSON.stringify(state.favorites));
+      localStorage.setItem("dinner:history", JSON.stringify(state.history));
+    }
+
+    function renderChips(container, options, key) {
+      container.innerHTML = options.map(option => (
+        `<button class="chip ${state[key] === option ? "active" : ""}" type="button" data-key="${key}" data-value="${option}">${option}</button>`
+      )).join("");
+    }
+
+    function getFilteredMeals(includeSkipped = false) {
+      const query = state.query.trim().toLowerCase();
+      return meals.filter(meal => {
+        const tasteOk = state.taste === "全部" || meal.taste === state.taste;
+        const conditionOk = state.condition === "不限" || meal.condition.includes(state.condition) || meal.time.includes(state.condition);
+        const queryOk = !query || [meal.name, meal.taste, meal.time, meal.price, meal.note, ...meal.condition].join(" ").toLowerCase().includes(query);
+        const skipOk = includeSkipped || !state.skipped.includes(meal.id);
+        return tasteOk && conditionOk && queryOk && skipOk;
+      });
+    }
+
+    function weightedRandom(candidates) {
+      const recent = new Set(state.history.slice(0, 3).map(item => item.id));
+      const pool = candidates.flatMap(meal => {
+        let weight = 4;
+        if (state.favorites.includes(meal.id)) weight += 2;
+        if (recent.has(meal.id)) weight -= 2;
+        return Array.from({ length: Math.max(1, weight) }, () => meal);
+      });
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function setCurrent(meal, addPulse = false) {
+      state.currentId = meal.id;
+      els.resultImage.src = meal.image;
+      els.resultImage.alt = meal.name;
+      els.resultMeta.innerHTML = [
+        meal.taste,
+        meal.time,
+        meal.price,
+        ...meal.condition.slice(0, 2)
+      ].map(tag => `<span class="tag">${tag}</span>`).join("");
+      els.resultTitle.textContent = meal.name;
+      els.resultReason.textContent = meal.note;
+      els.sourceText.textContent = `图片素材：${meal.source}`;
+      $("#favBtn").textContent = state.favorites.includes(meal.id) ? "取消收藏" : "加入收藏";
+      if (addPulse) {
+        els.resultPanel.classList.add("picking");
+        window.setTimeout(() => els.resultPanel.classList.remove("picking"), 560);
+      }
+      renderGrid();
+    }
+
+    function pickMeal() {
+      let candidates = getFilteredMeals();
+      if (!candidates.length && state.skipped.length) {
+        state.skipped = [];
+        candidates = getFilteredMeals();
+        showToast("已清空今晚跳过列表，重新选择");
+      }
+      if (!candidates.length) {
+        showToast("当前筛选没有结果，放宽一点条件试试");
+        return;
+      }
+
+      let rounds = 0;
+      const spin = window.setInterval(() => {
+        setCurrent(candidates[Math.floor(Math.random() * candidates.length)], true);
+        rounds += 1;
+        if (rounds > 9) {
+          window.clearInterval(spin);
+          setCurrent(weightedRandom(candidates), true);
+        }
+      }, 70);
+    }
+
+    function acceptCurrent() {
+      const meal = meals.find(item => item.id === state.currentId);
+      if (!meal) return;
+      state.history = [
+        { id: meal.id, name: meal.name, time: new Date().toLocaleString("zh-CN", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }) },
+        ...state.history.filter(item => item.id !== meal.id)
+      ].slice(0, 6);
+      save();
+      renderLists();
+      showToast(`今晚就吃：${meal.name}`);
+    }
+
+    function toggleFavorite(id = state.currentId) {
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter(item => item !== id);
+        showToast("已取消收藏");
+      } else {
+        state.favorites = [id, ...state.favorites].slice(0, 8);
+        showToast("已加入收藏");
+      }
+      save();
+      renderAll();
+    }
+
+    function skipCurrent() {
+      if (!state.skipped.includes(state.currentId)) state.skipped.push(state.currentId);
+      showToast("今晚先不吃它");
+      pickMeal();
+    }
+
+    function renderGrid() {
+      const filtered = getFilteredMeals(true);
+      els.mealGrid.innerHTML = filtered.map(meal => `
+        <button class="meal-card ${meal.id === state.currentId ? "active" : ""}" type="button" data-meal="${meal.id}">
+          <img src="${meal.image}" alt="${meal.name}">
+          <span class="meal-card-body">
+            <span class="meal-name">${meal.name}<span class="fav">${state.favorites.includes(meal.id) ? "已收藏" : ""}</span></span>
+            <small>${meal.taste} · ${meal.time} · ${meal.condition.slice(0, 2).join(" / ")}</small>
+          </span>
+        </button>
+      `).join("");
+      $("#gridHint").textContent = filtered.length ? "点任意餐食可直接选中" : "当前没有符合条件的餐食";
+    }
+
+    function renderLists() {
+      const favoriteMeals = state.favorites.map(id => meals.find(meal => meal.id === id)).filter(Boolean);
+      els.favoriteList.innerHTML = favoriteMeals.map(meal => `
+        <li><span>${meal.name}</span><button type="button" data-pick="${meal.id}" aria-label="选择${meal.name}">选</button></li>
+      `).join("");
+      els.favoriteEmpty.style.display = favoriteMeals.length ? "none" : "block";
+
+      els.historyList.innerHTML = state.history.map(item => `
+        <li><span>${item.name}</span><small>${item.time}</small></li>
+      `).join("");
+      els.historyEmpty.style.display = state.history.length ? "none" : "block";
+      els.favStat.textContent = String(favoriteMeals.length);
+      els.historyStat.textContent = String(state.history.length);
+    }
+
+    function renderStats() {
+      els.tasteLabel.textContent = state.taste;
+      els.conditionLabel.textContent = state.condition;
+      els.countStat.textContent = String(getFilteredMeals(true).length);
+    }
+
+    function renderAll() {
+      renderChips(els.tasteChips, tasteOptions, "taste");
+      renderChips(els.conditionChips, conditionOptions, "condition");
+      renderStats();
+      renderGrid();
+      renderLists();
+      const current = meals.find(meal => meal.id === state.currentId) || meals[0];
+      setCurrent(current);
+    }
+
+    let toastTimer;
+    function showToast(text) {
+      els.toast.textContent = text;
+      els.toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => els.toast.classList.remove("show"), 1600);
+    }
+
+    document.body.addEventListener("click", (event) => {
+      const chip = event.target.closest(".chip");
+      if (chip) {
+        state[chip.dataset.key] = chip.dataset.value;
+        renderAll();
+        return;
+      }
+
+      const mealButton = event.target.closest("[data-meal]");
+      if (mealButton) {
+        const meal = meals.find(item => item.id === mealButton.dataset.meal);
+        if (meal) setCurrent(meal, true);
+        return;
+      }
+
+      const quickPick = event.target.closest("[data-pick]");
+      if (quickPick) {
+        const meal = meals.find(item => item.id === quickPick.dataset.pick);
+        if (meal) setCurrent(meal, true);
+      }
+    });
+
+    els.searchInput.addEventListener("input", (event) => {
+      state.query = event.target.value;
+      renderStats();
+      renderGrid();
+    });
+
+    $("#pickTopBtn").addEventListener("click", pickMeal);
+    $("#againBtn").addEventListener("click", pickMeal);
+    $("#acceptBtn").addEventListener("click", acceptCurrent);
+    $("#favBtn").addEventListener("click", () => toggleFavorite());
+    $("#skipBtn").addEventListener("click", skipCurrent);
+    $("#resetBtn").addEventListener("click", () => {
+      state.favorites = [];
+      state.history = [];
+      state.skipped = [];
+      save();
+      renderAll();
+      showToast("记录已清空");
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (event.target.matches("input")) return;
+      if (event.code === "Space") {
+        event.preventDefault();
+        pickMeal();
+      }
+      if (event.key.toLowerCase() === "f") toggleFavorite();
+      if (event.key === "Enter") acceptCurrent();
+    });
+
+    els.resultImage.addEventListener("load", () => {
+      els.resultPanel.classList.remove("image-failed");
+    });
+    els.resultImage.addEventListener("error", () => {
+      els.resultPanel.classList.add("image-failed");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
